@@ -1,0 +1,9 @@
+{
+  "extDescription": { "message": "نمایش و زیباتر کردن LaTeX در هر صفحه با KaTeX (بدون نیاز به رفرش)." },
+  "appName": { "message": "زیبا‌ساز LaTeX" },
+  "status_on": { "message": "روشن" },
+  "status_off": { "message": "خاموش" },
+  "rescan": { "message": "اعمال مجدد" },
+  "openConsole": { "message": "باز کردن کنسول" },
+  "savedForDomain": { "message": "برای این دامنه ذخیره می‌شود" }
+}

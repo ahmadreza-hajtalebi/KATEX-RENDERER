@@ -1,0 +1,9 @@
+{
+  "extDescription": { "message": "Render and beautify LaTeX on any page using KaTeX (toggle without refresh)." },
+  "appName": { "message": "LaTeX Beautifier" },
+  "status_on": { "message": "On" },
+  "status_off": { "message": "Off" },
+  "rescan": { "message": "Re-scan" },
+  "openConsole": { "message": "Open console" },
+  "savedForDomain": { "message": "Stored for this domain" }
+}

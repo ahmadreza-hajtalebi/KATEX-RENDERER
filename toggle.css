@@ -1,0 +1,8 @@
+.latex-container .latex-rendered { display: none !important; }
+.latex-container .latex-source { display: inline !important; white-space: pre-wrap; }
+
+html.latex-enabled .latex-container .latex-rendered { display: inline !important; }
+html.latex-enabled .latex-container .latex-source   { display: none !important; }
+
+.latex-container.display-block .latex-rendered { display: block !important; margin: 0.5em 0; }
+.latex-container.display-block .latex-source { display: block !important; margin: 0.5em 0; }

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Universal LaTeX Beautifier",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "48": "icons/icon48.png", "96": "icons/icon96.png" }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "background-mv3.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["katex/katex.min.css", "toggle.css"],
+      "js": ["katex/katex.min.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    { "resources": ["katex/fonts/*"], "matches": ["<all_urls>"] }
+  ]
+}

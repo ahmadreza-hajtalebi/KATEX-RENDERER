@@ -1,0 +1,9 @@
+{
+  "extDescription": { "message": "Renderiza LaTeX en cualquier página con KaTeX (sin recargar)." },
+  "appName": { "message": "Embellecedor LaTeX" },
+  "status_on": { "message": "Activado" },
+  "status_off": { "message": "Desactivado" },
+  "rescan": { "message": "Reescanear" },
+  "openConsole": { "message": "Abrir consola" },
+  "savedForDomain": { "message": "Guardado para este dominio" }
+}

@@ -1,0 +1,9 @@
+{
+  "extDescription": { "message": "عرض LaTeX بشكل جميل على أي صفحة باستخدام KaTeX (بدون إعادة تحميل)." },
+  "appName": { "message": "محسن LaTeX" },
+  "status_on": { "message": "تشغيل" },
+  "status_off": { "message": "إيقاف" },
+  "rescan": { "message": "إعادة الفحص" },
+  "openConsole": { "message": "فتح وحدة التحكم" },
+  "savedForDomain": { "message": "محفوظ لهذا النطاق" }
+}

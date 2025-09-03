@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LaTeX Beautifier – Options</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin:16px; direction: rtl; }
+      label { display:flex; align-items:center; gap:8px; margin:8px 0; }
+      button { padding:6px 10px; margin-top:8px; }
+    </style>
+  </head>
+  <body>
+    <h3>تنظیمات</h3>
+    <label><input type="checkbox" id="defaultEnabled" /> فعال بودن پیش‌فرض روی دامنه‌های جدید</label>
+    <label>برای افزودن دامنه به لیست سفید، یک دامنه وارد و Add بزن:
+      <input id="wl_input" placeholder="https://example.com" style="margin-right:8px; width:220px;" />
+      <button id="wl_add">Add</button>
+    </label>
+    <div>
+      <strong>Whitelist (دامنه‌هایی که همیشه فعال‌اند):</strong>
+      <ul id="wl_list"></ul>
+    </div>
+    <button id="save">ذخیره</button>
+    <span id="saved" style="margin-inline-start:10px; opacity:.8;"></span>
+
+    <script>
+      const g = k => new Promise(r => chrome.storage.local.get(k, v => r(v||{})));
+      const s = o => new Promise(r => chrome.storage.local.set(o, () => r(true)));
+      (async function init(){
+        const v = await g(["defaultEnabled","whitelist"]);
+        document.getElementById("defaultEnabled").checked = !!v.defaultEnabled;
+        const wl = v.whitelist || [];
+        const list = document.getElementById("wl_list");
+        list.innerHTML = "";
+        wl.forEach(d => {
+          const li = document.createElement("li");
+          li.textContent = d;
+          const rm = document.createElement("button");
+          rm.textContent = "×";
+          rm.style.marginLeft = "8px";
+          rm.addEventListener("click", async () => {
+            const cur = (await g("whitelist")).whitelist || [];
+            const nw = cur.filter(x => x !== d);
+            await s({ whitelist: nw });
+            init();
+          });
+          li.appendChild(rm);
+          list.appendChild(li);
+        });
+      })();
+
+      document.getElementById("wl_add").addEventListener("click", async () => {
+        const val = document.getElementById("wl_input").value.trim();
+        if (!val) return;
+        const cur = (await g("whitelist")).whitelist || [];
+        if (!cur.includes(val)) cur.push(val);
+        await s({ whitelist: cur });
+        document.getElementById("wl_input").value = "";
+        (async()=>{ const v = await g("whitelist"); })();
+        location.reload();
+      });
+
+      document.getElementById("save").addEventListener("click", async () => {
+        const val = document.getElementById("defaultEnabled").checked;
+        await s({ defaultEnabled: val });
+        const tag = document.getElementById("saved");
+        tag.textContent = "Saved!";
+        setTimeout(() => tag.textContent = "", 1200);
+      });
+    </script>
+  </body>
+</html>
